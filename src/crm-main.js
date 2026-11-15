@@ -198,8 +198,8 @@ async function main({ req, res, log, error: logError }) {
 
   try {
     const user = await account.get();
-    if (String(user.email || '').trim().toLowerCase() !== 'abayomipeteroyenuga@gmail.com') {
-      return response(403, { ok: false, message: 'ETHAN CRM is restricted to the authorised administrator.' }, res);
+    if (!['abayomipeteroyenuga@gmail.com', 'fedora4jesus@gmail.com'].includes(String(user.email || '').trim().toLowerCase())) {
+      return response(403, { ok: false, message: 'ETHAN CRM is restricted to authorised administrators.' }, res);
     }
     const body = req.bodyJson || {};
     const action = String(body.action || '');
