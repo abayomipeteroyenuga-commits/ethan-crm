@@ -71,7 +71,7 @@ function fail(message, status = 400) {
 }
 
 async function authenticatedWorkspace(req, teamId) {
-  const auth = String(readHeader(req, 'authorization') || '').replace(/^Bearer\\s+/i, '').trim();
+  const auth = String(readHeader(req, 'authorization') || '').replace(/^Bearer\s+/i, '').trim();
   if (!auth) fail('Please sign in to continue.', 401);
 
   const userClient = new Client().setEndpoint(ENDPOINT).setProject(PROJECT_ID).setJWT(auth);
